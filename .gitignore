@@ -1,18 +1,45 @@
+# Python and notebook artifacts
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
 venv/
 env/
+
+# Credentials and local configuration
 .env
 .env.*
 !.env.example
+.kaggle/
+kaggle.json
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Logs, caches, temporary files
 *.log
 .DS_Store
-.kaggle/
 cache/
 tmp/
 temp/
+wandb/
+mlruns/
+tensorboard/
+
+# Private research workspace and generated exports
+/private_research/
+/research_records/
+/outputs/
+/runs/
+/results/
+/data/
+/LENS_RESEARCH_EXPORT.zip
+*.zip
+
+# Model artifacts
 checkpoints/
 *.ckpt
 *.pt
