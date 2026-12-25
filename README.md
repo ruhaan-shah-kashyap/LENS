@@ -12,9 +12,8 @@ The initial experiments use small synthetic algorithmic-classification tasks. Be
 
 ## Current status
 
-- Phases 1–8 have been run in Kaggle.
-- Phase 9 (convergence and representation audit) has been prepared, but its results have not yet been reported as complete.
-- No GPU-scale experiment has been approved.
+- Phases 1–9 have been run in Kaggle; Phase 9 completed 45 CPU runs.
+- No GPU-scale experiment has been approved. The Phase 9 script printed a positive preliminary gate, but its test-performance filter was not sufficiently verified, so that output is not accepted as GPU authorization.
 - No publishable novelty claim has been established.
 - Results should be treated as exploratory, not as evidence that one method is generally superior.
 
@@ -42,9 +41,15 @@ Class distributions, majority-class baselines, and token exposure were audited. 
 
 A 120-run comparison examined learned token embeddings and normalized numeric inputs across tasks and splits. Training accuracy was unexpectedly low for both architectures compared with earlier phases. This inconsistency makes the comparison uninterpretable as evidence that one representation is better. The setup requires a convergence audit before conclusions can be drawn.
 
-### Phase 9 — pending
+### Phase 9 — convergence and representation audit (completed)
 
-A longer convergence and representation audit was prepared to compare learned embeddings, numeric inputs, and binary encodings over longer training horizons. Its results have not yet been added. Any preliminary GPU gate in an experiment script is not scientific validation of novelty and must be independently checked before use.
+The CPU audit completed 45 runs: three synthetic tasks, three input representations, and five seeds, with training evaluated for up to 500 epochs. Runtime was approximately 8.1 minutes on CPU.
+
+Results were strongly task-dependent. Binary inputs reached 95.78% mean test accuracy on XOR, compared with a 9.69% mean majority-class baseline, and 100% mean training accuracy. On affine and quadratic tasks, binary-input test accuracy was 27.34% and 33.05%. Learned embeddings reached 34.84% and 34.38% on affine and quadratic, respectively, with 100% training accuracy; embedding XOR test accuracy was 33.12%. Numeric inputs did not fit affine or quadratic training data adequately (mean training accuracy 21.09% and 18.23%), so those results cannot support conclusions about generalization. Numeric XOR training accuracy averaged 37.45%, with 25.47% test accuracy.
+
+These results show a substantial interaction between task structure and representation in this benchmark. They do not establish a new learning method or general superiority of binary inputs. The unusually strong XOR result needs a direct audit of the task definition, bit encoding, and whether the representation exposes the target rule in a particularly accessible form.
+
+**GPU gate: rejected pending correction.** The original script printed `gpu_approved: true`, but the test-performance gate did not correctly restrict the evidence to the intended random-pair split. That approval is unreliable and is not accepted. GPU training remains unapproved until the gate and experimental validity checks are corrected.
 
 ## Reproducibility and data
 
