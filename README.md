@@ -1,35 +1,35 @@
 # LENS
 
-LENS is an independent exploratory machine-learning research project investigating how training-data presentation order and input representation affect neural-network learning dynamics.
+LENS is an independent machine-learning research project I'm exploring. The main question is how the order training examples are shown in, and the way inputs are represented, might affect how a neural network learns.
 
-The project is in an experimental-audit stage. Its research hypotheses, implementation, and evaluation methodology remain under development. No novel method or reliable general-purpose effect has been established.
+The project is still in an experimental-audit stage. The hypotheses, implementation, and evaluation methods are being checked and improved. So far, I have not established a new method or a reliable effect that works generally.
 
-## Research direction
+## What I'm studying
 
-The project studies how the order in which training examples are presented may interact with input representation and model learning dynamics, under controlled exposure conditions.
+I'm looking at whether the order of training examples interacts with input representation and changes learning dynamics when exposure is controlled.
 
-The initial work uses synthetic algorithmic tasks to support controlled experimentation. The project is currently focused on validating task definitions, data splits, representations, training convergence, evaluation logic, and reproducibility before expanding its scope.
+The early experiments use synthetic algorithmic tasks because they make it easier to control what the model sees. Right now, the priority is checking the task definitions, data splits, representations, convergence, evaluation code, and reproducibility before expanding the project.
 
-## Research status
+## Current status
 
-- Exploratory CPU experiments and multiple validity audits have been conducted.
-- The experimental pipeline is still being reviewed; preliminary automated readiness checks are not treated as authorization for larger-scale compute.
+- Exploratory CPU experiments and several validity audits have been run.
+- The pipeline is still under review. Automated readiness checks do not automatically mean that larger experiments are approved.
 - No GPU-scale experiment is currently approved.
-- No novelty, superiority, or publication-readiness claim is being made.
-- Detailed experimental outputs, metrics, and working research artifacts are intentionally not published in this repository at this stage.
+- I'm not claiming novelty, better performance, or publication readiness.
+- Detailed outputs, metrics, and working research files are not being published here at this stage.
 
 ## Research integrity
 
-The project will retain negative, inconclusive, and failed experiments in its private research record. Experimental conclusions will only be made after the relevant controls, baselines, statistical analyses, and independent replications have been checked.
+I plan to keep negative, inconclusive, and failed experiments in the research record too. I will only draw conclusions after checking the controls, baselines, statistical analysis, and independent replications.
 
-A script's presence does not mean that its experiment has been run. Execution status, environment, configurations, and reproducibility evidence must be recorded separately.
+A script being present in the repository does not mean it has been run. Execution status, environment, configuration, and reproducibility evidence need to be recorded separately.
 
-## Repository scope
+## About this repository
 
-This repository is currently a minimal project landing page. It is not the authoritative archive of experimental data, internal notes, checkpoints, or unpublished research artifacts.
+For now, this is just a small project landing page. It is not the main archive for experimental data, private notes, checkpoints, or unpublished research.
 
-Do not add private datasets, credentials, access tokens, personal information, raw experiment outputs, model checkpoints, or unpublished research materials here.
+Please do not add private datasets, credentials, access tokens, personal information, raw experiment outputs, model checkpoints, or unpublished research materials here.
 
 ## Limitations
 
-The project remains exploratory. Synthetic benchmarks alone cannot establish that an effect generalizes to realistic machine-learning workloads. The literature review and validity audits must be completed before making any claim of research novelty.
+LENS is still exploratory. An effect on synthetic benchmarks would not automatically mean the same thing happens in realistic machine-learning workloads. The literature review and validity audits need to be completed before making any claim about research novelty.
