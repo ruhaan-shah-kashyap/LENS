@@ -1,58 +1,78 @@
 # LENS
 
-LENS is an exploratory machine-learning research project investigating the impact of order of presentation and input representation on neural network learning dynamics.
+LENS is an exploratory machine-learning research project investigating how training-data presentation order and input representation affect neural-network learning dynamics.
+
+The project is in the experimental-audit stage. Its findings are preliminary; no novel method or reliable general-purpose effect has been established.
 
 ## Research question
 
-How does the order in which training examples are shown influence what a neural network learns, given matching exposure to the examples?
+How does the order in which training examples are presented affect what a neural network learns when every example receives matched exposure?
 
-The project started by looking at various potential research directions, including optimizer state interventions, reliance on shortcuts, and training order effects. The previous research directions were explored and found wanting relative to the literature and preliminary experimentation.
+The initial experiments use small synthetic algorithmic-classification tasks. Because their generating rules are known, they allow controlled changes to presentation order, input representation, and train/test split design.
 
 ## Current status
 
-**Exploratory; no novel method or result has been established yet.**
+- Phases 1–8 have been run in Kaggle.
+- Phase 9 (convergence and representation audit) has been prepared, but its results have not yet been reported as complete.
+- No GPU-scale experiment has been approved.
+- No publishable novelty claim has been established.
+- Results should be treated as exploratory, not as evidence that one method is generally superior.
 
-The current line of experiments uses carefully crafted synthetic classification tasks to investigate training order, learning trajectory, data splits, and input representations. The experiments are expected to uncover any problems in methodology before a more thorough study is attempted.
+## Experimental record
 
-### Work completed
+### Initial matched-exposure ordering benchmark
 
-- Literature discovery and curation with known coverage limitations.
-- Coordinate-invariance diagnosis showing how raw gradients can change under reparameterization which preserves the function in a controlled setting.
-- Shortcut-reliance benchmark. The results are exploratory and obtained using a small number of seeds; none of the tested diagnostics show reliable predictive power.
-- Training-order baseline in which examples receive equal amounts of attention across tasks and optimizers. Observed effects on ordering appear limited and inconsistent between tasks.
-- Validation audit showing that the proposed structural score does not behave as a reliable learning difficulty measure. The labels “easy-to-hard” and “hard-to-easy” should therefore not be used as validated difficulty curriculum.
-- Generalization split audit discovering an out-of-vocabulary embedding confound: some test tokens have embedding rows which never receive training updates.
-- Architecture audit revealing inconsistency in training fit across different configurations. These comparisons do not constitute evidence for superiority of one representation over another.
+The first benchmark used three synthetic tasks (`affine_interaction`, `xor_interaction`, and `quadratic_interaction`), three presentation-order conditions, two optimizers, and five seeds (90 runs). Every training example was presented once per epoch.
 
-### Important limitations
+The only relatively consistent signal appeared in the affine task with SGD: ascending and descending structural-score orders exceeded random order by approximately 3.67 and 5.23 percentage points, respectively, with the paired difference positive across all five seeds. Later validation showed that the structural score was not a valid learning-difficulty measure. These conditions therefore must not be described as easy-to-hard or hard-to-easy curricula. Other effects were small or inconsistent.
 
-- Synthetic tasks are not evidence of behavior on language models or realistic datasets.
-- Several experiments only use five seeds and should be considered exploratory.
-- Some experimental comparisons have been invalidated or weakened by split, representation, or training fit confounds.
-- There is related literature on the effect of data ordering, curricula, grokking, and training stream structure. Reproduction or extension would not demonstrate novelty on its own.
-- A later convergence and representation audit has been prepared, but has not been reported yet.
-- No GPU-scale experiment has been approved so far. Higher compute availability would not address current problems with validity and novelty of the findings by itself.
+### Phase 5 — learning-difficulty validation
 
-## Reproducibility and research integrity
+A per-example learning-trajectory audit tested whether the structural score predicted when examples became stably learned. The association was near zero or weakly negative across tasks. This invalidated the interpretation of the score as an example-difficulty measure. It is retained only as a structural ordering heuristic.
 
-The intended contents of this repository include original project code, experiment configurations, synthetic task generators, seeds, analysis scripts, and project-generated outputs. External papers and datasets should be cited but not duplicated in this repository.
+### Phase 6 — generalization-structure audit
 
-Do not silently remove experiments, negative results, and audit reports. All future claims should explicitly identify the experiment, sample size, task, split, baseline, and uncertainty.
+The benchmark compared random pair splits with splits that withheld input-token values. The latter appeared to test out-of-distribution rule generalization, but the embedding model had untrained embedding rows for withheld token values. This representation/OOV confound means those results do not establish mathematical-rule generalization.
 
-## Planned repository layout
+### Phase 7 — validity audit
 
-- `experiments/` – runnable experiment scripts
-- `configs/` – experiment settings and seeds
-- `analysis/` – analysis and audit scripts
-- `results/` – project-generated summaries and reports
-- `docs/` – research notes, protocols, and literature references
+Class distributions, majority-class baselines, and token exposure were audited. Test-set majority-class performance varies by task and split, so a single uniform-class chance baseline is inappropriate. The audit confirmed that the token-exposure confound in Phase 6 must be accounted for.
 
-This repository is being initialized prior to transfer of the full Kaggle workspace. The directory structure described above indicates the intended organization; it does not imply that all the files are available yet.
+### Phase 8 — architecture audit
 
-## Reproduction
+A 120-run comparison examined learned token embeddings and normalized numeric inputs across tasks and splits. Training accuracy was unexpectedly low for both architectures compared with earlier phases. This inconsistency makes the comparison uninterpretable as evidence that one representation is better. The setup requires a convergence audit before conclusions can be drawn.
 
-The experiments were performed using Kaggle notebook with Python and PyTorch. Exact environment versions, commands and run instructions will be provided with the corresponding scripts once the files are transferred and reviewed. Do not assume that a result is reproducible from the README alone.
+### Phase 9 — pending
 
-## Research status statement
+A longer convergence and representation audit was prepared to compare learned embeddings, numeric inputs, and binary encodings over longer training horizons. Its results have not yet been added. Any preliminary GPU gate in an experiment script is not scientific validation of novelty and must be independently checked before use.
 
-LENS is a work in progress. Currently, it is an exploratory investigation with several negative and diagnostic findings, not a validated new optimizer or learning algorithm.
+## Reproducibility and data
+
+The experiments use synthetic tasks generated in code. The repository should preserve:
+
+- task definitions and data-generation logic;
+- training and evaluation scripts;
+- random seeds and configuration files;
+- per-run outputs and aggregate summaries;
+- validity checks, negative findings, and audit reports.
+
+A script's presence does not mean that its experiment has been run. Each phase should identify its execution status and environment. Kaggle paths and runtime details are environment-specific.
+
+## Limitations
+
+1. Most experiments use small synthetic tasks and small seed counts. Statistical estimates are exploratory.
+2. The structural ordering score failed validation as a difficulty measure.
+3. The original held-out-token splits confounded generalization with untrained embedding rows.
+4. The Phase 8 architecture comparison showed a training-fit inconsistency that must be resolved.
+5. The project has not demonstrated a robust effect across independent task families or realistic datasets.
+6. The literature review identified substantial overlap between data-ordering/curriculum studies and the initial research direction. Reproducing known findings is not a novelty contribution.
+
+## Research integrity
+
+Negative and inconclusive results are part of the research record and should remain available. Failed experiments should not be removed to make the project appear stronger. The work should not be described as novel, validated, or publication-ready unless later evidence supports those claims.
+
+This repository currently documents an investigation and its validity audits, not a validated new learning algorithm.
+
+## Repository contents
+
+Experiment code and outputs will be added from the Kaggle workspace after they are exported and checked for secrets, temporary files, and unnecessary generated data.
