@@ -1,6 +1,6 @@
 # LENS
 
-LENS is my independent machine-learning research project. I'm studying whether the order training examples are shown in, and the way inputs are represented, can affect how neural networks learn.
+LENS is a independent machine-learning research project. I'm studying whether the order training examples are shown in, and the way inputs are represented, can affect how neural networks learn.
 
 This is still an early experimental-audit project. I'm checking the research question, code, and evaluation setup before making bigger claims. So far, I have not established a new method or a reliable effect that applies generally.
 
