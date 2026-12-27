@@ -33,3 +33,7 @@ Do not add private datasets, credentials, access tokens, personal information, r
 ## Limitations
 
 The project remains exploratory. Synthetic benchmarks alone cannot establish that an effect generalizes to realistic machine-learning workloads. The literature review and validity audits must be completed before making any claim of research novelty.
+
+## Copyright
+
+Copyright © 2026 Ruhaan Shah Kashyap. All rights reserved. See [COPYRIGHT.md](COPYRIGHT.md) for details.
